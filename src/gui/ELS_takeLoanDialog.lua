@@ -1,5 +1,5 @@
 -- Name: ELS_takeLoanDialog
--- Author: TMH-Modding
+-- Author: Chissel
 
 ELS_takeLoanDialog = {}
 local ELS_takeLoanDialog_mt = Class(ELS_takeLoanDialog, MessageDialog)

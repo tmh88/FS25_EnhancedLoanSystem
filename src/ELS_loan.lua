@@ -1,5 +1,5 @@
 -- Name: ELS_loan
--- Author: TMH-Modding
+-- Author: Chissel
 
 ELS_loan = {}
 local ELS_loan_mt = Class(ELS_loan, Object)
@@ -34,7 +34,7 @@ function ELS_loan:calculateTotalAmount()
         local interestPortion = ((self.interest / 100) * currentRestAmount) / 12
         local repaymentPortion = annuity - interestPortion
 
-        if repaymentPortion > currentRestAmount then
+        if repaymentPortion >= currentRestAmount - 0.5 or repaymentPortion <= 0 then
             totalAmount = totalAmount + currentRestAmount + interestPortion
             break
         else
@@ -47,14 +47,46 @@ function ELS_loan:calculateTotalAmount()
     return totalAmount
 end
 
+-- Monthly payment, fixed at the start of the loan (as with a real fixed-rate annuity loan).
+-- Uses the monthly rate (annual rate / 12) over the term in months, matching the
+-- monthly interest charge in calculateInterestPortion, so the loan clears exactly on term.
 function ELS_loan:calculateAnnuity()
-    local annuity = (self.amount * self:calculateAnnuityFactor())
-    return annuity / 12
+    return self.amount * self:calculateAnnuityFactor()
 end
 
 function ELS_loan:calculateAnnuityFactor()
-    local annuityFactor = (((1 + (self.interest / 100))^self.duration) * (self.interest / 100)) / (((1 + (self.interest / 100))^self.duration) - 1)
-    return annuityFactor
+    local monthlyRate = (self.interest / 100) / 12
+    local months = self.duration * 12
+
+    if monthlyRate <= 0 then
+        return 1 / months
+    end
+
+    local growth = (1 + monthlyRate)^months
+    return (monthlyRate * growth) / (growth - 1)
+end
+
+-- Number of monthly payments still needed to clear the current balance at the
+-- current payment, including future interest: n = -ln(1 - r*B/A) / ln(1 + r)
+function ELS_loan:calculateRemainingPeriods()
+    if self.restAmount <= 0 then
+        return 0
+    end
+
+    local annuity = self:calculateAnnuity()
+    local monthlyRate = (self.interest / 100) / 12
+
+    if monthlyRate <= 0 then
+        return math.ceil(self.restAmount / annuity - 1e-6)
+    end
+
+    local x = 1 - (monthlyRate * self.restAmount) / annuity
+    if x <= 0 then
+        return self.restDuration
+    end
+
+    local periods = -math.log(x) / math.log(1 + monthlyRate)
+    return math.max(1, math.ceil(periods - 1e-6))
 end
 
 function ELS_loan:calculateInterestPortion()

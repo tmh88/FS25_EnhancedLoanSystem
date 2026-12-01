@@ -1,5 +1,5 @@
 -- Name: ELS_specialRedemptionPaymentDialog
--- Author: TMH-Modding
+-- Author: Chissel
 
 ELS_specialRedemptionPaymentDialog = {}
 local ELS_specialRedemptionPaymentDialog_mt = Class(ELS_specialRedemptionPaymentDialog, MessageDialog)

@@ -1,5 +1,5 @@
 -- Name: ELS_loanManager
--- Author: TMH-Modding
+-- Author: Chissel
 
 ELS_loanManager = {}
 ELS_loanManager.loans = {}
@@ -142,7 +142,8 @@ function ELS_loanManager:specialRedemptionPayment(loan, amount)
         loan.paidOff = true
     else
         loan.restAmount = loan.restAmount - value
-        loan.restDuration = math.ceil(loan.restAmount / loan:calculateAnnuity())
+        -- Payment stays the same, term shortens; remaining term now includes future interest
+        loan.restDuration = loan:calculateRemainingPeriods()
     end
 
     loan.specialRedemptionDone = true
@@ -156,12 +157,14 @@ end
 function ELS_loanManager:maxLoanAmountForFarm(farmId)
     local farm = g_farmManager:getFarmById(farmId)
 
+    -- Loan-to-value: lending value of the collateral less existing borrowing (counted once).
+    -- Cash is not collateral, so it is not included (this also stops borrowed cash being borrowed against).
     local vehicleAmount = self:calculateVehicleAmount(farmId) * self.loanManagerProperties.vehicleMortgagePercentage
     local loanAmount = self:calculateLoanAmount(farmId)
     local farmlandAmount = self:calculateFarmlandAmount(farmId) * self.loanManagerProperties.farmlandMortgagePercentage
 
-    local totalAmount = farm.money + vehicleAmount + farmlandAmount - loanAmount
-    return totalAmount
+    local totalAmount = vehicleAmount + farmlandAmount - loanAmount
+    return math.max(totalAmount, 0)
 end
 
 function ELS_loanManager:calculateVehicleAmount(farmId)
@@ -259,9 +262,7 @@ function ELS_loanManager:collectLoanRateForFarm(farmId, loans)
             local interestPortion = loan:calculateInterestPortion()
             local repaymentPortion = annuity - interestPortion
 
-            loan.restDuration = loan.restDuration - 1
-
-            if repaymentPortion > loan.restAmount then
+            if repaymentPortion >= loan.restAmount - 0.5 then -- 0.5 tolerance absorbs floating-point residue on the final payment
                 annuity = loan.restAmount + interestPortion
                 repaymentPortion = loan.restAmount
                 loan.restAmount = 0
@@ -269,6 +270,7 @@ function ELS_loanManager:collectLoanRateForFarm(farmId, loans)
                 loan.paidOff = true
             else
                 loan.restAmount = loan.restAmount - repaymentPortion
+                loan.restDuration = loan:calculateRemainingPeriods()
             end
 
             loan:raiseDirtyFlags(loan.loanDirtyFlag)

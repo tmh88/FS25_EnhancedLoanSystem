@@ -1,5 +1,5 @@
 -- Name: ELS_loanManagerProperties
--- Author: TMH-Modding
+-- Author: Chissel
 
 ELS_loanManagerProperties = {}
 local ELS_loanManagerProperties_mt = Class(ELS_loanManagerProperties, Object)

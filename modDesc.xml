@@ -12,7 +12,7 @@
 This mod makes the credit system a bit more realistic. However, the standard game credits will be deactivated. If a farm still has a loan, it will be transferred to the new system.
 
 With this system it is possible to take annuity loans. For this, a loan with a fixed amount, a term and a loan interest rate is concluded. This calculates the monthly installment, which is debited at the end of each month.
-The bank requires collateral here, so the maximum loan amount is calculated from the current sales value of your vehicles, fields (60%), cash and your already current loans.
+The bank requires collateral here, so the maximum loan amount is calculated from the lending value of your vehicles (50%) and fields (60%), less your existing loans. Cash does not count as collateral.
 To make this a bit more realistic the loan rate can go up, down or stay the same each month. This makes it all the more crucial when the loan is taken out. However, you can also change this variable loan interest rate to a fixed loan interest rate in the settings.
 
 There are also various setting options that allow the credit system to be adapted to personal preferences.
@@ -26,7 +26,7 @@ An annuity loan has an annuity, the monthly installment, and a loan interest rat
 Dieser Mod macht das Kreditsystem etwas realistischer. Die Standardspiel Kredite werden hierbei jedoch deaktiviert. Sollte eine Farm noch einen Kredit haben, so wird dieser in das neue System übertragen.
 
 Mit diesem System ist es möglich Annuitätendarlehn aufzunehmen. Hierfür wird ein Kredit mit einem festen Betrag, einer Laufzeit und einem Kreditzins abgeschlossen. Dadurch wird die monatliche Rate berechnet, die jeweils zum Monatsende abgebucht wird.
-Die Bank verlangt hierbei eine Sicherheit, sodass der maximale Kredithöhe sich aus dem aktuellen Verkaufswert deiner Fahrzeuge, Felder, Bargeld und deinen bereits laufenden Krediten berechnet.
+Die Bank verlangt hierbei eine Sicherheit, sodass der maximale Kredithöhe sich aus dem Beleihungswert deiner Fahrzeuge (50%) und Felder (60%) abzüglich deiner laufenden Kredite berechnet. Bargeld zählt nicht als Sicherheit.
 Um dies etwas realistischer zu gestalten kann der Kreditzins jeden Monat steigen, fallen oder gleich bleiben. Dadurch wird es umso entscheidender, wann der Kredit abgeschlossen wird. Diesen variablen Kreditzins kann man jedoch auch in den Einstellungen auf einen festen Kreditzins ändern.
 
 Außerdem gibt es verschiedene Einstellmöglichkeiten, wodurch das Kreditsystem an die persönlichen Vorlieben angepasst werden kann.

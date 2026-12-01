@@ -1,5 +1,5 @@
 -- Name: ELS_main
--- Author: TMH-Modding
+-- Author: Chissel
 
 local modDirectory = g_currentModDirectory
 

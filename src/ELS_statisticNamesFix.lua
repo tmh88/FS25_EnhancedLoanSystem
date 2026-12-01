@@ -1,5 +1,5 @@
 -- Name: ELS_statisticNamesFix
--- Author: TMH-Modding
+-- Author: Chissel
 
 local function newFinanceStats(self, superFunc, customMt)
     local self = superFunc(self, customMt)

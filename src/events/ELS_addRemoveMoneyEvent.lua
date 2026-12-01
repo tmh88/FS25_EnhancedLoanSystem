@@ -1,5 +1,5 @@
 -- Name: ELS_addRemoveMoneyEvent
--- Author: TMH-Modding
+-- Author: Chissel
 
 ELS_addRemoveMoneyEvent = {}
 

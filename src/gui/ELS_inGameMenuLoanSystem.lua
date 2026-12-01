@@ -1,5 +1,5 @@
 -- Name: ELS_inGameMenuLoanSystem
--- Author: TMH-Modding
+-- Author: Chissel
 
 
 local modDirectory = g_currentModDirectory

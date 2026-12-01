@@ -1,5 +1,5 @@
 -- Name: ELS_settingsMenuExtension
--- Author: TMH-Modding
+-- Author: Chissel
 
 ELS_settingsMenuExtension = {}
 
